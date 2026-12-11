@@ -1,3 +1,4 @@
+# Problem: Given a set of meetings with start and finish times, schedule the maximum number of non-overlapping meetings in a single room.
 # Time:  0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 # I6:                |---|                  (6, 8)
 # I1:    |-------------|                    (0, 7)
@@ -42,5 +43,8 @@ def main():
 
     print(result)
 
-
 main()
+
+#Note: you can upgrade this by using a set of intervals in a .csv file. 
+# maybe like there are 100 intervals and use all of them to find best sequence
+# or maybe write a .txt file that include 7 days intervals and your algoritm find the best sequence for each day. 
