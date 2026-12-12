@@ -1,0 +1,37 @@
+# Problem: Given an amount of money M and a set of coin denominations, make change for M using the minimum total number of coins.
+
+# Case 1: Standard US Coins (Optimal Solution)
+amount_1 = 147
+coins_1 = [1, 25, 5, 10]
+
+# Case 2: Non-Canonical Coin System (Greedy Fails to Find Optimal!)
+amount_2 = 24
+coins_2 = [1, 10, 6]
+
+def getCoins(amount,coins):
+    remainder = amount
+    used_coins = {}
+    coins = sorted(coins, reverse= True)
+    for coin in coins:
+        used_coins[coin] = remainder // coin
+        remainder = remainder % coin
+
+    return used_coins
+
+def Display(output):
+    total_coins = 0
+    for n in output.keys():
+        total_coins += output[n]
+        if output[n] > 0:
+            print(f"{output[n]} coins of {n}")
+    print(f"Required number of coins: {total_coins}\n")
+
+
+def main():
+    result1 = getCoins(amount_1,coins_1)
+    result2 = getCoins(amount_2,coins_2)
+    Display(result1)    # 9 ,it is the optimal
+    Display(result2)    # 6 ,it is not the optimal because we can gives 4 coins of 6 so the result is 4, 
+                        # so what can we do? we can solving case 2 with dynamic programming
+
+main()
