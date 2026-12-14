@@ -1,0 +1,137 @@
+EFFICIENCY ANALYSIS - PRACTICE QUESTIONS
+======================================
+
+PART 1: ASYMPTOTIC NOTATIONS & BIG-OH PROOFS
+--------------------------------------------
+
+1. Question: Prove that f(n) = 5n is O(n^2) by finding valid positive constants C and n_0 such that |f(n)| <= C * |g(n)| for all n >= n_0.
+Solution: 
+For all n >= 5, we know that n^2 >= 5n, so |5n| <= 1 * |n^2|.
+Thus, choosing C = 1 and n_0 = 5 (or C = 5 and n_0 = 1, since 5n <= 5n^2 for all n >= 1) proves f(n) = O(n^2).
+
+2. Question: Given f(n) = 7n^2 and g(n) = n^3, prove that f(n) = O(g(n)) by finding suitable C and n_0 constants. (Bonus: Explain briefly why g(n) != O(f(n)).)
+Solution: 
+For all n >= 1, 7n^2 <= 7n^3, so |f(n)| <= 7 * |g(n)| with C = 7 and n_0 = 1 -> f(n) = O(n^3).
+Bonus: If n^3 <= C * 7n^2 were true, dividing by n^2 gives n <= 7C, which fails for large n since n grows infinitely while 7C is constant.
+
+3. Question: Simplify f(n) = (n + 1) * log(n^2 + 1) + 3n^2 and find its Big-Oh complexity using the sum and product rules.
+Solution:
+(n + 1) = O(n)
+log(n^2 + 1) <= log(2n^2) = log(2) + 2*log(n) = O(log n)
+3n^2 = O(n^2)
+O(n * log n) + O(n^2) = O(n^2)   (since n^2 > n log n)
+
+4. Question: Determine whether each statement below is True or False:
+   a) 24n + 21 is O(n^2)
+   b) 0.02n^3 + 0.04n^2 is O(n^2)
+   c) 24n^3 is Omega(n^2)
+   d) 24n^2 + 17n is Theta(n^2)
+   e) 27n + 100 is Theta(n^2)
+Solution:
+   a) TRUE (O is an upper bound; linear growth is slower than n^2)
+   b) FALSE (n^3 grows faster than n^2, belongs to O(n^3))
+   c) TRUE (Omega is a lower bound; n^3 grows faster than n^2)
+   d) TRUE (Theta is a tight bound; dominant term is n^2)
+   e) FALSE (dominant term is n, so it is Theta(n), not Theta(n^2))
+
+PART 2: ITERATIVE & AVERAGE-CASE ANALYSIS
+-----------------------------------------
+
+5. Question: Analyze the following LinearSearch(list, x) algorithm for Worst-Case, Best-Case, and Average-Case (assuming the probability that x is in the list is p, and not in the list is q = 1 - p).
+
+   Algorithm LinearSearch(list, x)
+   i <- 1
+   while i <= n and x != a_i
+       i <- i + 1
+   if i <= n then location <- i
+   else location <- 0
+   return location
+
+Solution:
+   - Best-Case: If x is the first element (a_1), the while condition is checked once (false) and the if check runs once -> T(n) = 2 steps -> O(1).
+   - Worst-Case: If x is not in the list, the while loop runs n times plus 1 final failing check, followed by 1 if check -> T(n) = n + 1 (or n + 2) -> O(n).
+   - Average-Case: If x is at position i, it takes (i + 1) comparisons. Since each of the n positions has probability p/n, and not being in the list has probability q:
+     E(X) = sum_{i=1}^{n} (p/n)*(i + 1) + q*(n + 1) = (p/n) * [n(n+1)/2 + n] + q(n + 1) = p*(n + 3)/2 + q*(n + 1) -> O(n).
+
+6. Question: Find the worst-case time complexity of Max-Integer(list) using summation notation.
+
+   Algorithm Max-Integer(list)
+   max <- a_1
+   for i = 2 to n
+       if max < a_i
+           max <- a_i
+   return max
+
+Solution:
+   - Basic Operation: Comparison (max < a_i) and assignment (max <- a_i) inside the loop (2 operations per iteration in the worst case when the array is sorted in ascending order).
+   - Summation: C(n) = sum_{i=2}^{n} 2 = sum_{i=1}^{n-1} 2 = 2(n - 1).
+   - Complexity: O(n).
+
+7. Question: Find the worst-case time complexity of standard Matrix Multiplication for two n x n matrices A and B.
+
+   for i = 1 to n
+       for j = 1 to n
+           C[i, j] <- 0
+           for k = 1 to n
+               C[i, j] <- C[i, j] + A[i, k] * B[k, j]
+   return C
+
+Solution:
+   - Inside the j-loop, C[i, j] <- 0 takes 1 operation.
+   - Inside the k-loop, multiplication, addition, and assignment take 3 operations per iteration.
+   - Summation: T(n) = sum_{i=1}^{n} sum_{j=1}^{n} (1 + sum_{k=1}^{n} 3) = sum_{i=1}^{n} sum_{j=1}^{n} (3n + 1) = n * n * (3n + 1) = 3n^3 + n^2.
+   - Complexity: O(n^3).
+
+
+PART 3: RECURSIVE ALGORITHMS (BACKWARD SUBSTITUTION & RECURSION TREE)
+---------------------------------------------------------------------
+
+8. Question: Solve the recurrence relation T(n) = 5T(n/2) + n^2 with base case T(n) = 1 for n <= 2 using Backward Substitution.
+Solution:
+   - Step 1: T(n) = 5T(n/2) + n^2
+   - Step 2: T(n) = 5[5T(n/4) + (n/2)^2] + n^2 = 5^2 T(n/2^2) + (5/4)n^2 + n^2
+   - Step i: T(n) = 5^i T(n/2^i) + n^2 * sum_{k=0}^{i-1} (5/4)^k
+   - Using geometric series formula sum_{k=0}^{i-1} r^k = (r^i - 1)/(r - 1) with r = 5/4:
+     T(n) = 5^i T(n/2^i) + 4 * n^2 * [(5/4)^i - 1]
+   - Base case n / 2^i = 2 => i = log_2(n) - 1.
+   - Substituting i back: 5^(log_2 n) = n^(log_2 5) dominates n^2.
+   - Complexity: Theta(n^(log_2 5)).
+
+9. Question: Find the asymptotic upper bound of T(n) = T(n/3) + T(2n/3) + n using the Recursion Tree method.
+Solution:
+   - Root (level 0) cost: n.
+   - Level 1 cost: (n/3) + (2n/3) = n.
+   - Level 2 cost: (n/9) + (2n/9) + (2n/9) + (4n/9) = n.
+   - Every full level sums up to n.
+   - The longest path from root to leaf follows the (2/3)n branch: (2/3)^i * n = 1 => i = log_{3/2}(n).
+   - Total cost <= (number of levels) * (cost per level) = n * log_{3/2}(n) -> O(n log n).
+
+
+PART 4: MASTER THEOREM QUESTIONS
+--------------------------------
+
+10. Question: Find the tight asymptotic bound (Theta) for T(n) = 3T(n/2) + n using the Master Theorem.
+Solution: 
+a = 3, b = 2, f(n) = n => n^(log_b a) = n^(log_2 3) (~ n^1.58).
+Since f(n) = O(n^(log_2 3 - epsilon)), Case 1 applies (leaves dominate).
+Complexity: Theta(n^(log_2 3)).
+
+11. Question: Find the tight asymptotic bound (Theta) for T(n) = 4T(n/2) + n^3 using the Master Theorem.
+Solution: 
+a = 4, b = 2, f(n) = n^3 => n^(log_b a) = n^(log_2 4) = n^2.
+Since f(n) = Omega(n^(2 + 1)) and regularity holds (4 * (n/2)^3 = (1/2)n^3 <= c * n^3 for c = 1/2 < 1), Case 3 applies (root dominates).
+Complexity: Theta(n^3).
+
+12. Question: Find the tight asymptotic bound (Theta) for T(n) = 2T(n/2) + n using the Master Theorem.
+Solution: 
+a = 2, b = 2, f(n) = n => n^(log_b a) = n^(log_2 2) = n^1 = n.
+Since f(n) = Theta(n * log^0 n) with k = 0, Case 2 applies (all levels have equal cost).
+Complexity: Theta(n log n).
+
+13. Question: Can the Master Theorem be applied to T(n) = (1/2)T(n/2) + n^2? Explain why or why not.
+Solution: 
+No, Master Theorem cannot be applied because the number of subproblems a = 1/2 violates the required condition a >= 1.
+
+14. Question: Can the Master Theorem be applied to T(n) = 2T(4n/3) + n^2? Explain why or why not.
+Solution: 
+No, Master Theorem cannot be applied because n / (3/4) gives b = 3/4, which violates the required condition b > 1 (subproblem size must shrink, not grow).
