@@ -23,3 +23,6 @@ def main():
     print(average_compl_time)
 
 main()
+
+# Complexity: Time O(n log n) because sorting n processes by execution time takes O(n log n) and the single for loop takes O(n).
+# Space Complexity: O(n) to store sorted_proc and the used_processes list.

@@ -35,3 +35,6 @@ def main():
                         # so what can we do? we can solving case 2 with dynamic programming
 
 main()
+
+# Complexity: Time O(n log n) because sorting n coin denominations takes O(n log n) and the single for loop takes O(n).
+# Space Complexity: O(n) to store the sorted coins list and the used_coins dictionary.

@@ -32,3 +32,6 @@ def main():
     print(total_prices)
 
 main()
+
+# Complexity: Time O(n log n) because sorting n items by value/weight ratio takes O(n log n) and the for loop takes O(n).
+# Space Complexity: O(n) to store sorted_items and the used_items result list.

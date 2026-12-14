@@ -28,7 +28,7 @@ def generate_codes(node, current_code="", codes=None):
         codes[node.char] = current_code
         return codes
 
-    generate_codes(node.left, current_code + "1", codes)
+    generate_codes(node.left, current_code + "1", codes) # recursive
     generate_codes(node.right, current_code + "0", codes)
     return codes
 
@@ -59,7 +59,7 @@ def main():
     print(f"{'Total encoded bits:':<24} {total_bits:>4}")
 
 
-
-
-
 main()
+
+# Complexity: Time O(n^2 log n) because the while loop runs n-1 times and calls sorted() (O(n log n)) on each step; tree traversal is O(n).
+# Space Complexity: O(n) to store the binary tree nodes, recursion call stack, and generated bit codes.

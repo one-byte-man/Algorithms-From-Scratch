@@ -48,3 +48,6 @@ main()
 #Note: you can upgrade this by using a set of intervals in a .csv file. 
 # maybe like there are 100 intervals and use all of them to find best sequence
 # or maybe write a .txt file that include 7 days intervals and your algoritm find the best sequence for each day. 
+
+# Complexity: Time O(n^2) because bubble_sort uses two nested loops ((n-1)*n/2), followed by a single O(n) scan loop.
+# Space Complexity: O(n) to store the selected compatible intervals in the result list (sorting is done in-place).

@@ -61,3 +61,6 @@ def main():
     print(f"DL Schedule: {schedule_dl2}\nMax Lateness: {lat_dl2}\n")
     
 main()
+
+# Complexity: Time O(n log n) per run because sorting n processes takes O(n log n) and the single for loop takes O(n).
+# Space Complexity: O(n) to store sorted_processes and the used_processes list.
