@@ -1,4 +1,4 @@
-def ReadFile(path):
+def read_file(path):
     lines = []
     with open(path) as file:
         for line in file:
@@ -9,7 +9,7 @@ def ReadFile(path):
 
 def main():
     path = "Algorithms-From-Scratch\\00-Introduction\\students.csv"
-    students = ReadFile(path)
+    students = read_file(path)
     passed_students = []
     failed_students = []
     total_averages = 0

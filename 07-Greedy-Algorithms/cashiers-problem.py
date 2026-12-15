@@ -8,7 +8,7 @@ coins_1 = [1, 25, 5, 10]
 amount_2 = 24
 coins_2 = [1, 10, 6]
 
-def getCoins(amount,coins):
+def get_coins(amount,coins):
     remainder = amount
     used_coins = {}
     coins = sorted(coins, reverse= True)
@@ -18,7 +18,7 @@ def getCoins(amount,coins):
 
     return used_coins
 
-def Display(output):
+def display(output):
     total_coins = 0
     for n in output.keys():
         total_coins += output[n]
@@ -28,10 +28,10 @@ def Display(output):
 
 
 def main():
-    result1 = getCoins(amount_1,coins_1)
-    result2 = getCoins(amount_2,coins_2)
-    Display(result1)    # 9 ,it is the optimal
-    Display(result2)    # 6 ,it is not the optimal because we can gives 4 coins of 6 so the result is 4, 
+    result1 = get_coins(amount_1,coins_1)
+    result2 = get_coins(amount_2,coins_2)
+    display(result1)    # 9 ,it is the optimal
+    display(result2)    # 6 ,it is not the optimal because we can gives 4 coins of 6 so the result is 4, 
                         # so what can we do? we can solving case 2 with dynamic programming
 
 main()
