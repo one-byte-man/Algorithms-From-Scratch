@@ -19,4 +19,4 @@ def main():
 main()
 
 # Complexity: O(n)
-# Space Complexity: O(n)
+# Space Complexity: Total Space = O(n), Auxiliary Space = O(1)
