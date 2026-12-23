@@ -58,9 +58,9 @@ return S
 To prove the **Greedy-Choice Property**, we show that the first greedy choice $I_1$ (the interval with the earliest finish time) is always part of at least one optimal solution:
 
 1. Assume by contradiction that there is an optimal solution $S$ that does **not** contain $I_1$.
-2. Let $I_i^*$ be the interval in $S$ with the earliest finish time. Since $I_1$ has the minimum finish time among _all_ intervals, we know that $f_1 \le f_i^*$.
-3. Replace $I_i^*$ with $I_1$ to form a new set $S^* = (S \setminus \{I_i^*\}) \cup \{I_1\}$.
-4. Since $f_1 \le f_i^*$, $I_1$ finishes no later than $I_i^*$, meaning it cannot overlap with any other interval in $S$. Thus, $S^*$ is still valid and $|S^*| = |S|$, proving that choosing $I_1$ is always safe. Repeating this inductively proves optimality for the entire algorithm.
+2. Let $I_i^{\ast}$ be the interval in $S$ with the earliest finish time. Since $I_1$ has the minimum finish time among all intervals, we know that $f_1 \le f_i^{\ast}$.
+3. Replace $I_i^{\ast}$ with $I_1$ to form a new set $S' = (S \setminus \{I_i^{\ast}\}) \cup \{I_1\}$.
+4. Since $f_1 \le f_i^{\ast}$, $I_1$ finishes no later than $I_i^{\ast}$, meaning it cannot overlap with any other interval in $S$. Thus, $S'$ is still valid and $|S'| = |S|$, proving that choosing $I_1$ is always safe. Repeating this inductively proves optimality for the entire algorithm.
 
 ### Complexity Analysis
 
