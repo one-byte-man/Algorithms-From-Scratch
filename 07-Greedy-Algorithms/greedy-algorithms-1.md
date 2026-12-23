@@ -1,4 +1,4 @@
-# Greedy Algorithms
+# Greedy Algorithms I
 
 ## 1. Why Greedy Algorithms? (Core Philosophy)
 

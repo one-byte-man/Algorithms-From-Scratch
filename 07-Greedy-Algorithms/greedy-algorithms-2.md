@@ -1,4 +1,4 @@
-# Greedy Algorithms II: MST & Shortest Paths
+# Greedy Algorithms II
 
 In this guide, we cover three fundamental greedy graph algorithms using our custom example graph:
 
