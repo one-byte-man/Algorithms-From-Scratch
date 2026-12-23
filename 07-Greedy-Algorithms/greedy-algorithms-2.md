@@ -10,7 +10,7 @@ In this guide, we cover three fundamental greedy graph algorithms using our cust
 
 ## 1. Example Graph
 
-![Custom Graph Example](/Algorithms-From-Scratch/assets/greedy_graph.png)
+![Custom Graph Example](\Algorithms-From-Scratch\assets\greedy_graph.png)
 
 ### Graph Properties
 
